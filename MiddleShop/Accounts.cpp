@@ -476,7 +476,7 @@ void DeleteAccount() {
 						}
 						std::wcout << L"\n\nАккаунт удалён\n\n";
 						Sleep(1500);
-						continue;
+						return;
 					}
 				}
 			}
