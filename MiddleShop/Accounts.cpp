@@ -52,7 +52,8 @@ void ChangeAccounts() {
 		std::wcout << L"2 - Показать всех сотрудников\n";
 		std::wcout << L"3 - Изменить логин\n";
 		std::wcout << L"4 - Изменить уровень доступа\n";
-		std::wcout << L"5 - Редактировать премии и штрафы сотрудничества\n";
+		std::wcout << L"5 - Удалить пользователя\n";
+		std::wcout << L"6 - Редактировать премии и штрафы сотрудничества\n";
 		std::wcout << L"0 - Выход\n";
 		std::wcout << L"Ввод: ";
 		Getline(choose);
@@ -69,7 +70,7 @@ void ChangeAccounts() {
 			ChangeStatus();
 		}
 		else if (choose == L"5") {
-
+			DeleteAccount();
 		}
 		else if (choose == L"6") {
 
@@ -443,10 +444,10 @@ void DeleteAccount() {
 			else {
 				while (true) {
 				system("cls");
-				std::wcout << L"Удалить пользователя" << loginArr[id] << L"?\nВведите свой пароль или \"exit\" для выхода";
+				std::wcout << L"Удалить пользователя " << loginArr[id] << L" ?\nВведите свой пароль или \"exit\" для выхода ";
 					Getline(pass);
 					if (pass == L"exit" || pass == L"Exit") {
-							std::wcout << "Отмена удаления пользователя\n\n";
+							std::wcout << L"Отмена удаления пользователя\n\n";
 							Sleep(1500);
 							return;
 					}
@@ -473,7 +474,7 @@ void DeleteAccount() {
 						if (id < currentId) {
 							currentId--;
 						}
-						std::wcout << L"\n\nПользователь успешно удалён\n\n";
+						std::wcout << L"\n\nАккаунт удалён\n\n";
 						Sleep(1500);
 						continue;
 					}
