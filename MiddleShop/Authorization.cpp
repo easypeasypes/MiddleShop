@@ -5,7 +5,15 @@ void Start(){
 	while (true) {
 		if (Login()) {
 			if (currentStatus == L"SuperAdmin") {
+				std::wstring choose;
+				std::wcout << L"Создать готовый склад или начать сначала? 1 - 2: ";
+				Getline(choose);
+				if (choose == L"1") {
 				CreateStorage();
+				}
+				else if (choose == L"2") {
+				CreateNewStorage();
+				}
 				SuperAdminMenu();
 			}
 			else if (currentStatus == L"Admin") {
