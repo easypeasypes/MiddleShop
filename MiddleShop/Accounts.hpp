@@ -27,4 +27,5 @@ bool CheckLogin(const std::wstring& login);
 void CreateSet();
 void ChangePass();
 void ChangeStatus();
+void DeleteAccount();
 #endif // !_ACCOUNTS_HPP_

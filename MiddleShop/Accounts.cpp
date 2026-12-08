@@ -420,3 +420,30 @@ void ChangeStatus() {
 		}
 	}
 }
+void DeleteAccount() {
+	std::wstring chooseId, choose, pass, verifyPass;
+	int id = 0;
+	while (true) {
+		ShowUsers(1);
+		std::wcout << L"Введите Id пользователя или \"exit\" для выхода: ";
+		Getline(chooseId);
+		if (chooseId == L"exit" || chooseId == L"Exit") {
+			std::wcout << L"Завершение операции изменения товара\n\n";
+			Sleep(1500);
+			return;
+		}
+		else if (IsNumber(chooseId)) {
+			id = std::stoi(chooseId);
+			if (id < 1 || id > userSize - 1) {
+				Err();
+			}
+			else if (currentStatus == L"Admin" && statusArr[id] == L"Admin") {
+				std::wcout << L"Вы не можете удалить другого админа\n\n";
+				Sleep(1500);
+			}
+			else {
+
+			}
+		}
+	}
+}
