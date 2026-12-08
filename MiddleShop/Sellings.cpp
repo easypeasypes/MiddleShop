@@ -11,7 +11,7 @@ double cashIncome = 0.0;
 double nonCashIncome = 0.0;
 double cashBox = rand() % 6000 + 5000;
 
-void Selling(){
+void Selling() {
 	std::wstring chooseId;
 	int id = 0;
 	bool isSellingBegin = false;
@@ -19,16 +19,22 @@ void Selling(){
 		ShowStorage();
 		std::wcout << L"Введите ID товара для покупки или \"exit\" для выхода: ";
 		Getline(chooseId);
-			if (chooseId == L"exit" || chooseId == L"Exit" && !isSellingBegin) {
+		if (chooseId == L"exit" || chooseId == L"Exit" && !isSellingBegin) {
 			std::wcout << L"Выход без покупок\n\n";
 			Sleep(1500);
 			return;
-			}
-		if (IsNumber(chooseId)) {
-			id = std::stoi(chooseId) - 1;
-			if (id < 0 || id > sizeSt - 1) {
+		}
+		else if (chooseId == L"exit" || chooseId == L"Exit") {
 
+		}
+		else if (IsNumber(chooseId)) {
+			if (id < 0 || id > sizeSt - 1) {
+				Err();
+			}
+			else {
+				// continue;
 			}
 		}
+
 	}
 }
