@@ -1,6 +1,7 @@
 #include "Authorization.hpp"
 #include "Accounts.hpp"
 void Start(){
+	srand(time(NULL));
 	while (true) {
 		if (Login()) {
 			if (currentStatus == L"SuperAdmin") {
