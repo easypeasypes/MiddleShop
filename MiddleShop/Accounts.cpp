@@ -326,7 +326,6 @@ void ChangePass() {
 				if (choose == L"1") {
 					std::wcout << L"Успешное изменение пароля\n\n";
 					passArr[id] = newPass;
-					// :)
 					Sleep(1500);
 					break;
 				}
@@ -442,7 +441,45 @@ void DeleteAccount() {
 				Sleep(1500);
 			}
 			else {
-
+				while (true) {
+					system("cls");
+					std::wcout << L"Удалить пользователя" << loginArr[id] << L"?\nВведите свой пароль или \"exit\" для выхода";
+							Getline(pass);
+							if (pass == L"exit" || pass == L"Exit") {
+								std::wcout << "Отмена удаления пользователя\n\n";
+								Sleep(1500);
+								return;
+							}
+							std::wcout << L"Повторите ввод пароля: ";
+							Getline(verifyPass);
+							if (pass == passArr[currentId] && pass == verifyPass) {
+								std::wcout << L"Удаление пользователя";
+								for (size_t i = 0; i < 3; i++) {
+									Sleep(650);
+									std::wcout << L" .";
+								}
+								Sleep(650);
+								ArrDeleteByIndex(userId, userSize, id);
+								ArrDeleteByIndex(loginArr, userSize, id);
+								ArrDeleteByIndex(passArr, userSize, id);
+								ArrDeleteByIndex(statusArr, userSize, id);
+								ArrDeleteByIndex(fineArr, userSize, id);
+								ArrDeleteByIndex(salesArr, userSize, id);
+								userSize--;
+								for (size_t i = 0; i < userSize; i++)
+								{
+									userId[i] = i;
+								}
+								if (id < currentId) {
+									currentId--;
+								}
+								std::wcout << L"\n\nПользователь успешно удалён\n\n";
+								Sleep(1500);
+								continue;
+							}
+						}
+					}
+				}
 			}
 		}
 	}
