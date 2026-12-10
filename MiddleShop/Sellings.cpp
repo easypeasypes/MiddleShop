@@ -32,10 +32,10 @@ void CheckArrDeleter(){
 }
 void Selling() {
 	std::wstring chooseId, chooseCount, choose;
-	int id = 0;
-	size_t count = 0;
 	bool isSellingBegin = false;
-	double totalSum = 0;
+	int id = 0, cardChance = 0, sleepTimer = 0;
+	size_t count = 0;
+	double totalSum = 0.0, money = 0.0;
 	while (true) {
 		ShowStorage();
 		std::wcout << L"Введите ID товара для покупки или \"exit\" для выхода: ";
@@ -59,7 +59,7 @@ void Selling() {
 				}
 				else if (choose == L"3") {
 					for (size_t i = 0; i < checkSize; i++){
-
+						countArr[idArrCheck[i] - 1] += countArrCheck[i];
 					}
 					CheckArrDeleter();
 					std::wcout << L"Отмена покупки\n";

@@ -51,6 +51,9 @@ void ShowStorage(int mode){
 		for (size_t i = 0; i < sizeSt; i++){
 			std::wcout << idArr[i] << L"\t" << std::fixed << std::left << std::setw(30) << nameArr[i] << L"\t\t" << countArr[i] << L"\t" << std::setprecision(2) << priceArr[i] << L"\n";
 		}
+		std::wstring string;
+		std::wcout << L"\nНажмите любую клавишу, чтобы вернуться";
+		Getline(string);
 	}
 	else if (mode == 1) {
 		std::wcout << L"\t\t\tЗаполненность склада \"Чижик\"\n\n";
