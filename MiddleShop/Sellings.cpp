@@ -73,11 +73,31 @@ void Selling() {
 									std::wcout << L"Принято: " << money;
 									Sleep(400);
 									std::wcout << L"Оплата прошла успешно, сдача: " << money - totalSum;
+									system("pause");
+									cashBox += totalSum;
+									cashIncome += totalSum;
+									salesArr[currentId] += totalSum;
+									for (size_t i = 0; i < checkSize; i++) {
+										currentStorageSize -= countArrCheck[i];
+									}
+									CheckArrDeleter();
+									return;
 								}
 							}
 						}
 						else if(choose == L"2") {
-						
+							cardChance = rand() % 100 + 1;
+							sleepTimer = 100;
+							std::wcout << L"Приложите карту\n\n";
+							system("pause");
+							if (cardChance <= 30) {
+								for (size_t i = 0; i < 0; i--){
+									Beep(i * 160, 500);
+									std::wcout << i << L" ";
+									Sleep(sleepTimer);
+									sleepTimer -= 20;
+								}
+							}
 						}
 						else if(choose == L"3"){
 							break;
@@ -92,7 +112,7 @@ void Selling() {
 							return;
 						}
 						else {
-
+							Err();
 						}
 					}
 				}
