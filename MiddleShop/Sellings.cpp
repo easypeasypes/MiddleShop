@@ -17,6 +17,19 @@ void PrintCheck(const double& totalSum) {
 	}
 	std::wcout << L"\nИтого к оплате: " << totalSum << L"\n\n";
 }
+void CheckArrDeleter(){
+	delete[]idArrCheck;
+	delete[]nameArrCheck;
+	delete[]countArrCheck;
+	delete[]priceArrCheck;
+	delete[]totalPriceArrCheck;
+	idArrCheck = nullptr;
+	nameArrCheck = nullptr;
+	countArrCheck = nullptr;
+	priceArrCheck = nullptr;
+	totalPriceArrCheck = nullptr;
+	checkSize = 0;
+}
 void Selling() {
 	std::wstring chooseId, chooseCount, choose;
 	int id = 0;
@@ -45,7 +58,13 @@ void Selling() {
 					break;
 				}
 				else if (choose == L"3") {
+					for (size_t i = 0; i < checkSize; i++){
 
+					}
+					CheckArrDeleter();
+					std::wcout << L"Отмена покупки\n";
+					Sleep(600);
+					return;
 				}
 				else {
 					Err();
