@@ -26,8 +26,9 @@ void ShowUsers(int mode){
 			std::wcout << userId[i] << L"\t" << std::left << std::setw(maxLogin) << loginArr[i] << L"\t" << std::setw(maxPass) << passArr[i] << L"\t" << std::setw(statusArr[0].size() + 2) << statusArr[i]
 				<< L"\t\t" << std::fixed << std::setprecision(2) << salesArr[i] << L"\t\t" << fineArr[i] << L"\n";
 		}
-		std::wcout << "\n\n";
-		system("pause");
+		std::wstring string;
+		std::wcout << L"\nНажмите любую клавишу чтобы выйти";
+		Getline(string);
 	}
 	else if (mode == 1) {
 		system("cls");
@@ -37,7 +38,6 @@ void ShowUsers(int mode){
 				<< L"\t\t" << std::fixed << std::setprecision(2) << salesArr[i] << L"\t\t" << fineArr[i] << L"\n";
 		}
 		std::wcout << "\n\n";
-		system("pause");
 	}
 }
 void ChangeAccounts() {

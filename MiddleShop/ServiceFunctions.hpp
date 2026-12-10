@@ -20,6 +20,7 @@ void FillArray(ArrType* dynamiArr, ArrType* staticArr, size_t commonSize) {
 }
 bool IsNumber(const std::wstring& str);
 bool IsNotSame(const std::wstring& chooseName, std::wstring*nameArr, size_t nameArraySize);
+int IsNotSame(const int& id, size_t* idArrCheck, size_t idArrSize);
 template<typename ArrType>
 void ArrPushBack(ArrType *&arr, size_t size) {
 	size++;

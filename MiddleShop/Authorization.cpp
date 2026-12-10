@@ -79,7 +79,7 @@ void SuperAdminMenu(){
 		std::wcout << L"Ввод: ";
 		Getline(choose);
 		if (choose == L"1") {
-
+			Selling();
 		}
 		else if (choose == L"2") {
 			ShowStorage();

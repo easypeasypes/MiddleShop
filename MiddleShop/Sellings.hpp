@@ -12,4 +12,5 @@ extern double cashIncome;
 extern double nonCashIncome;
 extern double cashBox;
 void Selling();
+void PrintCheck(const double& totalSum);
 #endif // !_SELLINGS_HPP_

@@ -10,31 +10,93 @@ double* totalPriceArrCheck = nullptr;
 double cashIncome = 0.0;
 double nonCashIncome = 0.0;
 double cashBox = rand() % 6000 + 5000;
-
+void PrintCheck(const double& totalSum) {
+	std::wcout << L"\n\n№ ID\t" << std::left << std::setw(40) << L"Название товара\t\t" << L" Цена за ед.\t" << L"Кол-во\t\t" << L"Итого\n";
+	for (size_t i = 0; i < checkSize; i++){
+		std::wcout << i + 1 << L" " << idArrCheck[i] << "\t" << std::left << std::setw(40) << nameArrCheck[i] << L"\t" << std::fixed << std::setprecision(2) << priceArrCheck[i] << L"\t\t" << countArrCheck[i] << L"\t\t" << totalPriceArrCheck[i] << L"\n";
+	}
+	std::wcout << L"\nИтого к оплате: " << totalSum << L"\n\n";
+}
 void Selling() {
-	std::wstring chooseId;
+	std::wstring chooseId, chooseCount, choose;
 	int id = 0;
+	size_t count = 0;
 	bool isSellingBegin = false;
+	double totalSum = 0;
 	while (true) {
 		ShowStorage();
 		std::wcout << L"Введите ID товара для покупки или \"exit\" для выхода: ";
 		Getline(chooseId);
-		if (chooseId == L"exit" || chooseId == L"Exit" && !isSellingBegin) {
+		if ((chooseId == L"exit" || chooseId == L"Exit") && !isSellingBegin) {
 			std::wcout << L"Выход без покупок\n\n";
 			Sleep(1500);
 			return;
 		}
 		else if (chooseId == L"exit" || chooseId == L"Exit") {
+			while (true) {
+				system("cls");
+				PrintCheck(totalSum);
+				std::wcout << L"Подтвердить покупку?\n1 - Да\n2 - Добавить еще товары\n3 - Отмена покупки\n\n";
+				Getline(choose);
+				if (choose == L"1") {
+					
+				}
+				else if (choose == L"2") {
+					break;
+				}
+				else if (choose == L"3") {
 
+				}
+				else {
+					Err();
+				}
+			}
 		}
 		else if (IsNumber(chooseId)) {
+			id = std::stoi(chooseId) - 1;
 			if (id < 0 || id > sizeSt - 1) {
 				Err();
 			}
 			else {
-				// continue;
+				std::wcout << L"Введите кол-во товара для покупки или \"0\" для выбора другого товара: ";
+				Getline(chooseCount);
+				if (IsNumber(chooseCount)) {
+					count = std::stoull(chooseCount);
+					if (count < 1 || count > countArr[id]) {
+						std::wcout << L"Ошибка количества. Осталось на складе: " << countArr[id] << L"\n";
+						Sleep(1300);
+					}
+					else {
+						int checkId = IsNotSame(id, idArrCheck, checkSize);
+						if (checkId < 0) {
+							ArrPushBack(idArrCheck, checkSize);
+							ArrPushBack(nameArrCheck, checkSize);
+							ArrPushBack(priceArrCheck, checkSize);
+							ArrPushBack(countArrCheck, checkSize);
+							ArrPushBack(totalPriceArrCheck, checkSize);
+							checkSize++;
+							idArrCheck[checkSize - 1] = idArr[id];
+							nameArrCheck[checkSize - 1] = nameArr[id];
+							countArrCheck[checkSize - 1] = count;
+							priceArrCheck[checkSize - 1] = priceArr[id];
+							totalPriceArrCheck[checkSize - 1] = count * priceArr[id];
+							countArr[id] -= count;
+							totalSum += count * priceArr[id];
+						}
+						else {
+							countArrCheck[checkId] += count;
+							totalPriceArrCheck[checkId] += count * priceArr[id];
+							countArr[id] -= count;
+							totalSum += count * priceArr[id];
+						}
+						std::wcout << L"Товар добавлен в чек\n";
+						Sleep(700);
+						if (!isSellingBegin) {
+							isSellingBegin = true;
+						}
+					}
+				}
 			}
 		}
-
 	}
 }
