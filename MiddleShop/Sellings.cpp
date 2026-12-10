@@ -31,7 +31,7 @@ void CheckArrDeleter(){
 	checkSize = 0;
 }
 void Selling() {
-	std::wstring chooseId, chooseCount, choose;
+	std::wstring chooseId, chooseCount, choose, chooseMoney;
 	bool isSellingBegin = false;
 	int id = 0, cardChance = 0, sleepTimer = 0;
 	size_t count = 0;
@@ -52,7 +52,49 @@ void Selling() {
 				std::wcout << L"Подтвердить покупку?\n1 - Да\n2 - Добавить еще товары\n3 - Отмена покупки\n\n";
 				Getline(choose);
 				if (choose == L"1") {
-					
+					while (true) {
+						system("cls");
+						PrintCheck(totalSum);
+						std::wcout << L"Выберите способ оплаты\n1 - Наличными\n2 - Картой\n3 - Вернуться\n\nВвод: ";
+						Getline(choose);
+						if (choose == L"1") {
+							std::wcout << L"\nВведите количество наличных: ";
+							if (IsNumber(chooseMoney)) {
+								money = std::stod(chooseMoney);
+								if (money < totalSum){
+									std::wcout << L"Недостаточно средств\n";
+									Sleep(1500);
+								}
+								else if (money - totalSum > cashBox) {
+									std::wcout << L"Нет возможности выдать сдачу. Оставьте нам лишнее\n";
+									Sleep(2000);
+								}
+								else {
+									std::wcout << L"Принято: " << money;
+									Sleep(400);
+									std::wcout << L"Оплата прошла успешно, сдача: " << money - totalSum;
+								}
+							}
+						}
+						else if(choose == L"2") {
+						
+						}
+						else if(choose == L"3"){
+							break;
+						}
+						else if((choose == L"admin") && (currentStatus == L"SuperAdmin" || currentStatus == L"Admin")) {
+							std::wcout << L"Чек оплачен\n";
+							Sleep(1000);
+							for (size_t i = 0; i < checkSize; i++){
+								currentStorageSize -= countArrCheck[i];
+							}
+							CheckArrDeleter();
+							return;
+						}
+						else {
+
+						}
+					}
 				}
 				else if (choose == L"2") {
 					break;
