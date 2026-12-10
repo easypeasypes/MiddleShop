@@ -91,12 +91,31 @@ void Selling() {
 							std::wcout << L"Приложите карту\n\n";
 							system("pause");
 							if (cardChance <= 30) {
-								for (size_t i = 0; i < 0; i--){
+								for (size_t i = 5; i > 0; i--){
 									Beep(i * 160, 500);
 									std::wcout << i << L" ";
 									Sleep(sleepTimer);
 									sleepTimer -= 20;
 								}
+								std::wcout << L"\n\nСоединение не установлено. Повторите попытку\n\n";
+								Sleep(1400);
+							}
+							else {
+								for (size_t i = 5; i > 0; i--) {
+									Beep(i * 160, 500);
+									std::wcout << i << L" ";
+									Sleep(sleepTimer);
+									sleepTimer -= 20;
+								}
+								std::wcout << L"\n\nОплата прошла успешно\n\n";
+								Sleep(1400);
+								nonCashIncome += totalSum;
+								salesArr[currentId] += totalSum;
+								for (size_t i = 0; i < checkSize; i++){
+									currentStorageSize -= countArrCheck[i];
+								}
+								CheckArrDeleter();
+								return;
 							}
 						}
 						else if(choose == L"3"){
